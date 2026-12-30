@@ -1,0 +1,13 @@
+<launch>
+  <arg name="environment"/>
+  <arg name="uniform" default="false"/>
+  <include file="$(find stereosonar_camera_merge)/launch/merge.launch">
+    <arg name="rviz" value="false"/>
+    <arg name="environment" value="$(arg environment)"/>
+  </include>
+  <group if="$(arg uniform)">
+    <param name="/stereo_merge_node/conf_ss" value="100.0"/>
+    <param name="/stereo_merge_node/conf_s" value="100.0"/>
+    <param name="/stereo_merge_node/conf_e" value="100.0"/>
+  </group>
+</launch>
